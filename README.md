@@ -18,7 +18,13 @@ A versatile, production-ready Terraform module for provisioning and managing Ama
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | `>= 1.0` |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | `>= 5.0` |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | `~> 5.0` |
+
+## Providers
+
+| Name | Version |
+|------|---------|
+| <a name="provider_aws"></a> [aws](#provider\_aws) | `~> 5.0` |
 
 ---
 
@@ -28,7 +34,7 @@ A versatile, production-ready Terraform module for provisioning and managing Ama
 
 ```hcl
 module "cloudfront" {
-  source = "git::https://github.com/virsas/terraform-aws-cf.git?ref=v1.0.0"
+  source = "git::https://github.com/virsas/terraform-aws-cf.git?ref=v1.3"
 
   create_cf         = true
   cf_enabled        = true
@@ -61,7 +67,7 @@ module "cloudfront" {
 
 ```hcl
 module "cloudfront_custom_origin" {
-  source = "git::https://github.com/virsas/terraform-aws-cf.git?ref=v1.0.0"
+  source = "git::https://github.com/virsas/terraform-aws-cf.git?ref=v1.3"
 
   create_cf         = true
   cf_enabled        = true
@@ -87,7 +93,7 @@ module "cloudfront_custom_origin" {
 
 ```hcl
 module "cloudfront_with_func_and_keys" {
-  source = "git::https://github.com/virsas/terraform-aws-cf.git?ref=v1.0.0"
+  source = "git::https://github.com/virsas/terraform-aws-cf.git?ref=v1.3"
 
   # Create CloudFront Function
   create_cf_func    = true
@@ -141,8 +147,10 @@ module "cloudfront_with_func_and_keys" {
 | <a name="input_cf_custom_endpoint_https_port"></a> [cf\_custom\_endpoint\_https\_port](#input\_cf\_custom\_endpoint\_https\_port) | HTTPS port for custom origin. | `number` | `443` | no |
 | <a name="input_cf_custom_endpoint_protocol_policy"></a> [cf\_custom\_endpoint\_protocol\_policy](#input\_cf\_custom\_endpoint\_protocol\_policy) | Protocol policy for custom origin (`http-only`, `match-viewer`, `https-only`). | `string` | `"http-only"` | no |
 | <a name="input_cf_custom_endpoint_ssl_protocols"></a> [cf\_custom\_endpoint\_ssl\_protocols](#input\_cf\_custom\_endpoint\_ssl\_protocols) | SSL/TLS protocols allowed for custom origin. | `list(string)` | `["TLSv1.2"]` | no |
-| <a name="input_cf_allowed_methods"></a> [cf\_allowed\_methods](#input\_cf\_allowed\_methods) | Allowed HTTP methods for default cache behavior. | `list(string)` | `["GET", "HEAD", "OPTIONS"]` | no |
+| <a name="input_cf_allowed_methods"></a> [cf\_allowed\_methods](#input\_cf\_allowed\_methods) | HTTP methods allowed for the default cache behavior. Valid values: `GET`, `HEAD`, `POST`, `PUT`, `PATCH`, `OPTIONS`, `DELETE`. | `list(string)` | `["GET", "HEAD", "OPTIONS"]` | no |
+| <a name="input_cf_cached_methods"></a> [cf\_cached\_methods](#input\_cf\_cached\_methods) | HTTP methods for which CloudFront caches responses. Valid values: `GET`, `HEAD`, `OPTIONS`. | `list(string)` | `["GET", "HEAD", "OPTIONS"]` | no |
 | <a name="input_cf_cache_policy_id"></a> [cf\_cache\_policy\_id](#input\_cf\_cache\_policy\_id) | Unique ID of attached cache policy (default: `CachingOptimized`). | `string` | `"4135ea2d-6df8-44a3-9df3-4b5a84be39ad"` | no |
+| <a name="input_cf_origin_request_policy_id"></a> [cf\_origin\_request\_policy\_id](#input\_cf\_origin\_request\_policy\_id) | ID of the CloudFront Origin Request Policy attached to the default cache behavior. | `string` | `null` | no |
 | <a name="input_cf_compress"></a> [cf\_compress](#input\_cf\_compress) | Controls automatic content compression (gzip / brotli). | `bool` | `true` | no |
 | <a name="input_cf_protocol_policy"></a> [cf\_protocol\_policy](#input\_cf\_protocol\_policy) | Viewer protocol policy (`allow-all`, `https-only`, `redirect-to-https`). | `string` | `"redirect-to-https"` | no |
 | <a name="input_cf_default_ttl"></a> [cf\_default\_ttl](#input\_cf\_default\_ttl) | Default TTL for cached objects (in seconds). | `number` | `0` | no |
