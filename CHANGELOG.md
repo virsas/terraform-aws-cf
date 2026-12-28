@@ -16,3 +16,7 @@
 ## [v1.3] (2026-09-01)
 
 - Support for cf_origin_request_policy_id
+
+## [v2.0] (2026-12-28)
+
+- Support for AWS provider v6 (`>= 5.8, < 7.0`)

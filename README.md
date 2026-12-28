@@ -18,13 +18,13 @@ A versatile, production-ready Terraform module for provisioning and managing Ama
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | `>= 1.0` |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | `~> 5.0` |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | `>= 5.8, < 7.0` |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | `~> 5.0` |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | `>= 5.8, < 7.0` |
 
 ---
 
@@ -34,7 +34,7 @@ A versatile, production-ready Terraform module for provisioning and managing Ama
 
 ```hcl
 module "cloudfront" {
-  source = "git::https://github.com/virsas/terraform-aws-cf.git?ref=v1.3"
+  source = "git::https://github.com/virsas/terraform-aws-cf.git?ref=v2.0"
 
   create_cf         = true
   cf_enabled        = true
@@ -67,7 +67,7 @@ module "cloudfront" {
 
 ```hcl
 module "cloudfront_custom_origin" {
-  source = "git::https://github.com/virsas/terraform-aws-cf.git?ref=v1.3"
+  source = "git::https://github.com/virsas/terraform-aws-cf.git?ref=v2.0"
 
   create_cf         = true
   cf_enabled        = true
@@ -93,7 +93,7 @@ module "cloudfront_custom_origin" {
 
 ```hcl
 module "cloudfront_with_func_and_keys" {
-  source = "git::https://github.com/virsas/terraform-aws-cf.git?ref=v1.3"
+  source = "git::https://github.com/virsas/terraform-aws-cf.git?ref=v2.0"
 
   # Create CloudFront Function
   create_cf_func    = true
